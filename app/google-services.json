@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "769389243990",
+    "project_id": "igc-2026",
+    "storage_bucket": "igc-2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:769389243990:android:6394a163822637a06e55f7",
+        "android_client_info": {
+          "package_name": "com.example.igc"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAZGmvLDpAC9NMMzVh4Cd9eTRJRW-haOS8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
