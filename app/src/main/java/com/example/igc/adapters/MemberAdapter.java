@@ -20,10 +20,28 @@ import java.util.List;
 public class MemberAdapter extends RecyclerView.Adapter<MemberAdapter.MemberViewHolder> {
     private List<Member> members;
     private Context context;
+    private OnItemClickListener onItemClickListener;
+    private OnItemLongClickListener onItemLongClickListener;
+
+    public interface OnItemClickListener {
+        void onItemClick(Member member, int position);
+    }
+
+    public interface OnItemLongClickListener {
+        void onItemLongClick(Member member, int position);
+    }
 
     public MemberAdapter(List<Member> members, Context context) {
         this.members = members;
         this.context = context;
+    }
+
+    public void setOnItemClickListener(OnItemClickListener listener) {
+        this.onItemClickListener = listener;
+    }
+
+    public void setOnItemLongClickListener(OnItemLongClickListener listener) {
+        this.onItemLongClickListener = listener;
     }
 
     @NonNull
@@ -47,6 +65,19 @@ public class MemberAdapter extends RecyclerView.Adapter<MemberAdapter.MemberView
                     .placeholder(R.drawable.ic_profile)
                     .into(holder.ivMemberImage);
         }
+
+        holder.cardView.setOnClickListener(v -> {
+            if (onItemClickListener != null) {
+                onItemClickListener.onItemClick(member, position);
+            }
+        });
+
+        holder.cardView.setOnLongClickListener(v -> {
+            if (onItemLongClickListener != null) {
+                onItemLongClickListener.onItemLongClick(member, position);
+            }
+            return false;
+        });
     }
 
     @Override

@@ -13,9 +13,11 @@ import com.example.igc.R;
 import com.example.igc.fragments.AnnouncementsFragment;
 import com.example.igc.fragments.EventsFragment;
 import com.example.igc.fragments.FeedbackFragment;
+import com.example.igc.fragments.GalleryFragment;
 import com.example.igc.fragments.HierarchyFragment;
 import com.example.igc.fragments.HomeFragment;
 import com.example.igc.fragments.ProfileFragment;
+import com.example.igc.fragments.VolunteerApplicationFragment;
 import com.example.igc.utils.SessionManager;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
@@ -30,6 +32,14 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         sessionManager = new SessionManager(this);
+
+        // Redirect admins to AdminActivity
+        if (sessionManager.isAdmin()) {
+            startActivity(new Intent(this, AdminActivity.class));
+            finish();
+            return;
+        }
+
         initViews();
         setupBottomNavigation();
 
@@ -54,12 +64,16 @@ public class MainActivity extends AppCompatActivity {
                     fragment = new HomeFragment();
                 } else if (itemId == R.id.nav_events) {
                     fragment = new EventsFragment();
+                } else if (itemId == R.id.nav_gallery) {
+                    fragment = new GalleryFragment();
                 } else if (itemId == R.id.nav_announcements) {
                     fragment = new AnnouncementsFragment();
                 } else if (itemId == R.id.nav_hierarchy) {
                     fragment = new HierarchyFragment();
                 } else if (itemId == R.id.nav_feedback) {
                     fragment = new FeedbackFragment();
+                } else if (itemId == R.id.nav_volunteer) {
+                    fragment = new VolunteerApplicationFragment();
                 } else if (itemId == R.id.nav_profile) {
                     fragment = new ProfileFragment();
                 }

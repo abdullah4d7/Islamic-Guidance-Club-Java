@@ -20,10 +20,28 @@ import java.util.List;
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
     private List<Event> events;
     private Context context;
+    private OnItemClickListener onItemClickListener;
+    private OnItemLongClickListener onItemLongClickListener;
+
+    public interface OnItemClickListener {
+        void onItemClick(Event event, int position);
+    }
+
+    public interface OnItemLongClickListener {
+        void onItemLongClick(Event event, int position);
+    }
 
     public EventAdapter(List<Event> events, Context context) {
         this.events = events;
         this.context = context;
+    }
+
+    public void setOnItemClickListener(OnItemClickListener listener) {
+        this.onItemClickListener = listener;
+    }
+
+    public void setOnItemLongClickListener(OnItemLongClickListener listener) {
+        this.onItemLongClickListener = listener;
     }
 
     @NonNull
@@ -46,6 +64,19 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
                     .placeholder(R.drawable.ic_event)
                     .into(holder.ivEventImage);
         }
+
+        holder.cardView.setOnClickListener(v -> {
+            if (onItemClickListener != null) {
+                onItemClickListener.onItemClick(event, position);
+            }
+        });
+
+        holder.cardView.setOnLongClickListener(v -> {
+            if (onItemLongClickListener != null) {
+                onItemLongClickListener.onItemLongClick(event, position);
+            }
+            return false;
+        });
     }
 
     @Override

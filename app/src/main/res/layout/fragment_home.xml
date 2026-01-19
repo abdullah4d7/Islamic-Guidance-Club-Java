@@ -28,6 +28,22 @@
             android:textColor="@color/text_secondary"
             android:textSize="16sp" />
 
+        <Button
+            android:id="@+id/btnSyncData"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Sync Data"
+            style="@style/ButtonPrimary" />
+
+        <Button
+            android:id="@+id/btnPlayNaat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Play Naat"
+            style="@style/ButtonPrimary" />
+
     </LinearLayout>
 
 </ScrollView>
