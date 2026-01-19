@@ -11,29 +11,14 @@
         android:title="@string/events" />
 
     <item
-        android:id="@+id/nav_gallery"
-        android:icon="@drawable/ic_event"
-        android:title="@string/gallery" />
-
-    <item
         android:id="@+id/nav_announcements"
         android:icon="@drawable/ic_event"
         android:title="@string/announcements" />
 
     <item
-        android:id="@+id/nav_hierarchy"
+        android:id="@+id/nav_more"
         android:icon="@drawable/ic_profile"
-        android:title="@string/hierarchy" />
-
-    <item
-        android:id="@+id/nav_feedback"
-        android:icon="@drawable/ic_event"
-        android:title="@string/feedback" />
-
-    <item
-        android:id="@+id/nav_volunteer"
-        android:icon="@drawable/ic_profile"
-        android:title="Apply" />
+        android:title="@string/more" />
 
     <item
         android:id="@+id/nav_profile"

@@ -16,6 +16,7 @@ import com.example.igc.fragments.FeedbackFragment;
 import com.example.igc.fragments.GalleryFragment;
 import com.example.igc.fragments.HierarchyFragment;
 import com.example.igc.fragments.HomeFragment;
+import com.example.igc.fragments.MoreFragment;
 import com.example.igc.fragments.ProfileFragment;
 import com.example.igc.fragments.VolunteerApplicationFragment;
 import com.example.igc.utils.SessionManager;
@@ -64,16 +65,10 @@ public class MainActivity extends AppCompatActivity {
                     fragment = new HomeFragment();
                 } else if (itemId == R.id.nav_events) {
                     fragment = new EventsFragment();
-                } else if (itemId == R.id.nav_gallery) {
-                    fragment = new GalleryFragment();
                 } else if (itemId == R.id.nav_announcements) {
                     fragment = new AnnouncementsFragment();
-                } else if (itemId == R.id.nav_hierarchy) {
-                    fragment = new HierarchyFragment();
-                } else if (itemId == R.id.nav_feedback) {
-                    fragment = new FeedbackFragment();
-                } else if (itemId == R.id.nav_volunteer) {
-                    fragment = new VolunteerApplicationFragment();
+                } else if (itemId == R.id.nav_more) {
+                    fragment = new MoreFragment();
                 } else if (itemId == R.id.nav_profile) {
                     fragment = new ProfileFragment();
                 }
