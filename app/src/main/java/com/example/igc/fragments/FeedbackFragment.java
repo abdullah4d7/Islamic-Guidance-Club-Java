@@ -69,6 +69,8 @@ public class FeedbackFragment extends Fragment {
                 Feedback feedback = new Feedback(
                         null,
                         sessionManager.getUserId(),
+                        sessionManager.getUserName(),
+                        sessionManager.getUserEmail(),
                         message,
                         timestamp,
                         selectedType

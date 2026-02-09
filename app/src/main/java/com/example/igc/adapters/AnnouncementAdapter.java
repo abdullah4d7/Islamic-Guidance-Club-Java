@@ -18,10 +18,28 @@ import java.util.List;
 public class AnnouncementAdapter extends RecyclerView.Adapter<AnnouncementAdapter.AnnouncementViewHolder> {
     private List<Announcement> announcements;
     private Context context;
+    private OnItemClickListener onItemClickListener;
+    private OnItemLongClickListener onItemLongClickListener;
+
+    public interface OnItemClickListener {
+        void onItemClick(Announcement announcement, int position);
+    }
+
+    public interface OnItemLongClickListener {
+        void onItemLongClick(Announcement announcement, int position);
+    }
 
     public AnnouncementAdapter(List<Announcement> announcements, Context context) {
         this.announcements = announcements;
         this.context = context;
+    }
+
+    public void setOnItemClickListener(OnItemClickListener listener) {
+        this.onItemClickListener = listener;
+    }
+
+    public void setOnItemLongClickListener(OnItemLongClickListener listener) {
+        this.onItemLongClickListener = listener;
     }
 
     @NonNull
@@ -38,6 +56,19 @@ public class AnnouncementAdapter extends RecyclerView.Adapter<AnnouncementAdapte
         holder.tvMessage.setText(announcement.getMessage());
         holder.tvAuthor.setText("By: " + announcement.getAuthor());
         holder.tvTimestamp.setText(announcement.getTimestamp());
+
+        holder.cardView.setOnClickListener(v -> {
+            if (onItemClickListener != null) {
+                onItemClickListener.onItemClick(announcement, position);
+            }
+        });
+
+        holder.cardView.setOnLongClickListener(v -> {
+            if (onItemLongClickListener != null) {
+                onItemLongClickListener.onItemLongClick(announcement, position);
+            }
+            return false;
+        });
     }
 
     @Override

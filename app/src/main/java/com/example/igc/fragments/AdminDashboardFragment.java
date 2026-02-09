@@ -13,7 +13,7 @@ import androidx.fragment.app.Fragment;
 import com.example.igc.R;
 
 public class AdminDashboardFragment extends Fragment {
-    private Button btnManageEvents, btnManageHierarchy, btnViewFeedback, btnManageApplications;
+    private Button btnManageEvents, btnManageHierarchy, btnManageAnnouncements, btnManageGallery, btnViewFeedback, btnManageApplications;
 
     @Nullable
     @Override
@@ -29,6 +29,8 @@ public class AdminDashboardFragment extends Fragment {
     private void initViews(View view) {
         btnManageEvents = view.findViewById(R.id.btnManageEvents);
         btnManageHierarchy = view.findViewById(R.id.btnManageHierarchy);
+        btnManageAnnouncements = view.findViewById(R.id.btnManageAnnouncements);
+        btnManageGallery = view.findViewById(R.id.btnManageGallery);
         btnViewFeedback = view.findViewById(R.id.btnViewFeedback);
         btnManageApplications = view.findViewById(R.id.btnManageApplications);
     }
@@ -47,6 +49,24 @@ public class AdminDashboardFragment extends Fragment {
             if (getActivity() != null) {
                 getActivity().getSupportFragmentManager().beginTransaction()
                         .replace(R.id.fragmentContainer, new AdminHierarchyFragment())
+                        .addToBackStack(null)
+                        .commit();
+            }
+        });
+
+        btnManageAnnouncements.setOnClickListener(v -> {
+            if (getActivity() != null) {
+                getActivity().getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.fragmentContainer, new AdminAnnouncementsFragment())
+                        .addToBackStack(null)
+                        .commit();
+            }
+        });
+
+        btnManageGallery.setOnClickListener(v -> {
+            if (getActivity() != null) {
+                getActivity().getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.fragmentContainer, new AdminGalleryFragment())
                         .addToBackStack(null)
                         .commit();
             }

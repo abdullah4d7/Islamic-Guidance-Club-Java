@@ -37,6 +37,22 @@
             style="@style/ButtonPrimary" />
 
         <Button
+            android:id="@+id/btnManageAnnouncements"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="@string/manage_announcements"
+            style="@style/ButtonPrimary" />
+
+        <Button
+            android:id="@+id/btnManageGallery"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="@string/manage_gallery"
+            style="@style/ButtonPrimary" />
+
+        <Button
             android:id="@+id/btnViewFeedback"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

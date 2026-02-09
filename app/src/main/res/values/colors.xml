@@ -9,7 +9,7 @@
     <color name="white">#FFFFFFFF</color>
 
     <!-- IGC App Colors -->
-    <color name="primary">#1E88E5</color>
+    <color name="primary">#388E3C</color>
     <color name="primary_dark">#1565C0</color>
     <color name="primary_light">#64B5F6</color>
     <color name="accent">#FF6F00</color>

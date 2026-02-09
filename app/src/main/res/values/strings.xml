@@ -45,6 +45,19 @@
     <!-- Announcements -->
     <string name="announcements">Announcements</string>
     <string name="no_announcements">No announcements available</string>
+    <string name="manage_announcements">Manage Announcements</string>
+    <string name="announcement_added">Announcement added successfully</string>
+    <string name="announcement_updated">Announcement updated successfully</string>
+    <string name="announcement_deleted">Announcement deleted</string>
+    <string name="error_fill_required_fields">Please fill all required fields</string>
+    <string name="manage_gallery">Manage Gallery</string>
+    <string name="add_media">Add Media</string>
+    <string name="select_event">Select Event</string>
+    <string name="select_image">Select Image</string>
+    <string name="uploading">Uploading...</string>
+    <string name="media_added">Media uploaded successfully</string>
+    <string name="error_select_image">Please select an image first</string>
+    <string name="no_events_available">No events available</string>
 
     <!-- Profile -->
     <string name="my_profile">My Profile</string>

@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
@@ -94,11 +95,25 @@ public class AdminEventsFragment extends Fragment {
         Spinner spinnerStatus = dialogView.findViewById(R.id.spinnerStatus);
         Button btnSave = dialogView.findViewById(R.id.btnSave);
 
+        // Populate status spinner (prevents getSelectedItem() from being null)
+        ArrayAdapter<CharSequence> statusAdapter = ArrayAdapter.createFromResource(
+                requireContext(),
+                R.array.event_status_options,
+                android.R.layout.simple_spinner_item
+        );
+        statusAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerStatus.setAdapter(statusAdapter);
+
         if (event != null) {
             etTitle.setText(event.getTitle());
             etDescription.setText(event.getDescription());
             etDate.setText(event.getDate());
             etImageUrl.setText(event.getImageUrl());
+
+            // Set spinner selection based on existing event status
+            String currentStatus = event.getStatus() != null ? event.getStatus().toLowerCase() : Constants.STATUS_UPCOMING;
+            int selectionIndex = Constants.STATUS_PAST.equals(currentStatus) ? 1 : 0;
+            spinnerStatus.setSelection(selectionIndex);
         }
 
         AlertDialog dialog = builder.create();
@@ -107,7 +122,11 @@ public class AdminEventsFragment extends Fragment {
             String description = etDescription.getText().toString().trim();
             String date = etDate.getText().toString().trim();
             String imageUrl = etImageUrl.getText().toString().trim();
-            String status = spinnerStatus.getSelectedItem().toString().toLowerCase();
+
+            Object selected = spinnerStatus.getSelectedItem();
+            String status = selected != null
+                    ? selected.toString().toLowerCase()
+                    : Constants.STATUS_UPCOMING;
 
             if (!Validators.isNotEmpty(title) || !Validators.isNotEmpty(description) || !Validators.isNotEmpty(date)) {
                 Toast.makeText(requireContext(), "Please fill all required fields", Toast.LENGTH_SHORT).show();

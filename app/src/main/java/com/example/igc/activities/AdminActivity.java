@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment;
 
 import com.example.igc.R;
 import com.example.igc.fragments.AdminDashboardFragment;
+import com.example.igc.fragments.ProfileFragment;
 import com.example.igc.utils.SessionManager;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
@@ -58,9 +59,10 @@ public class AdminActivity extends AppCompatActivity {
                     fragment = new AdminDashboardFragment();
                 } else if (itemId == R.id.nav_admin_profile) {
                     // Load profile fragment
-                    Intent intent = new Intent(AdminActivity.this, MainActivity.class);
-                    startActivity(intent);
-                    return true;
+                   // Intent intent = new Intent(AdminActivity.this, MainActivity.class);
+                    //startActivity(intent);
+                    //return true;
+                    fragment = new ProfileFragment();
                 }
 
                 if (fragment != null) {

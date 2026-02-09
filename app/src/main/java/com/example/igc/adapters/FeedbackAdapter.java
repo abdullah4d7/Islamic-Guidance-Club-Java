@@ -37,7 +37,13 @@ public class FeedbackAdapter extends RecyclerView.Adapter<FeedbackAdapter.Feedba
         Feedback feedback = feedbackList.get(position);
         holder.tvMessage.setText(feedback.getMessage());
         holder.tvTimestamp.setText(feedback.getTimestamp());
-        holder.tvType.setText(feedback.getType().equals(Constants.TYPE_SUGGESTION) ? "Suggestion" : "Feedback");
+        String type = feedback.getType() != null ? feedback.getType() : Constants.TYPE_FEEDBACK;
+        holder.tvType.setText(type.equals(Constants.TYPE_SUGGESTION) ? "Suggestion" : "Feedback");
+
+        String name = feedback.getUserName() != null ? feedback.getUserName() : "Unknown";
+        String email = feedback.getUserEmail() != null ? feedback.getUserEmail() : "Unknown";
+        holder.tvUserName.setText("User: " + name);
+        holder.tvUserEmail.setText("Email: " + email);
     }
 
     @Override
@@ -47,12 +53,14 @@ public class FeedbackAdapter extends RecyclerView.Adapter<FeedbackAdapter.Feedba
 
     static class FeedbackViewHolder extends RecyclerView.ViewHolder {
         CardView cardView;
-        TextView tvMessage, tvTimestamp, tvType;
+        TextView tvMessage, tvUserName, tvUserEmail, tvTimestamp, tvType;
 
         FeedbackViewHolder(@NonNull View itemView) {
             super(itemView);
             cardView = itemView.findViewById(R.id.cardView);
             tvMessage = itemView.findViewById(R.id.tvMessage);
+            tvUserName = itemView.findViewById(R.id.tvUserName);
+            tvUserEmail = itemView.findViewById(R.id.tvUserEmail);
             tvTimestamp = itemView.findViewById(R.id.tvTimestamp);
             tvType = itemView.findViewById(R.id.tvType);
         }

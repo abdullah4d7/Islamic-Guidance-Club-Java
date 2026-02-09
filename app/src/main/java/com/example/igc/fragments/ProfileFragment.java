@@ -13,6 +13,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.igc.R;
+import com.example.igc.activities.AdminActivity;
 import com.example.igc.activities.MainActivity;
 import com.example.igc.utils.SessionManager;
 
@@ -53,6 +54,9 @@ public class ProfileFragment extends Fragment {
             public void onClick(View v) {
                 if (getActivity() instanceof MainActivity) {
                     ((MainActivity) getActivity()).logout();
+                }
+                else if (getActivity() instanceof AdminActivity) {
+                    ((AdminActivity) getActivity()).logout();
                 }
             }
         });
